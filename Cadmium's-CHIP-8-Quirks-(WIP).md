@@ -3,7 +3,7 @@ So all this does not mean this is the only correct way to do it, it is just the 
 
 ## List of Quirks and Description
 
-This is a list of currently by Cadmium supported quirks, alternative names often used in other source/emulators are given in parenthesis):
+This is a list of quirks that are supported by my current development version of Cadmium, the ones not in a release will be supported by a public version soon, alternative names often used in other source/emulators are given in parenthesis):
 
 1. _**Just Shift Vx ('shift' quirk)**_  
 Originally CHIP-8 uses the value in Vy to shift it and store the result in Vx (not Vy), this quirk makes it ignore Vy and simply shift Vx.
