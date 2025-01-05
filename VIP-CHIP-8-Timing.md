@@ -59,6 +59,8 @@ loop and return for the next frame (typically by decrementing
 the PC to keep at the opcode and using some additional `waiting` state to know where to continue in the opcode). If you instead e.g. run the emulation in it's own thread, that would signal the frontent a frame has ended and to update the screen (and possibly push audio data), or if you use a language that can `yield`, you might be able to use that from inside the `addCycles()` instead._
 _Either logic is outside of the scope of this document as to many ways to implement this are possible._
 
+## Opcodes
+
 For this type of CHIP-8 emulation, the main point
 is about where the opcode starts, not the inner opcode cycles, besides 00E0, Dxyn and Fx0A and they are described later in more detail. 
 
