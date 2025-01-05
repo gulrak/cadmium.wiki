@@ -160,7 +160,7 @@ for a key to be pressed, and the first key it sees as pressed
 it will use to wait for its release, while constantly setting
 the sound-timer to 4 in that release wait loop. When the key
 is released, it waits for the sound-timer to run down to 0 and then takes at most 10 machine cycles after the interrupt decrementing the sound timer to 0 to continue. As the outer
-influence (key activity) is _hugely dominating and randomizing
+influence (key activity) is _hugely_ dominating and randomizing
 its timing, it practically will not matter much if one emulates
 those 10 cycles or not, but they are there.
 
