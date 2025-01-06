@@ -64,43 +64,51 @@ _Either logic is outside of the scope of this document as to many ways to implem
 For this type of CHIP-8 emulation, the main point
 is about where the opcode starts, not the inner opcode cycles, besides 00E0, Dxyn and Fx0A and they are described later in more detail. 
 
-| Opcode | Cycles | Notes |
-|:------:|-------:|:------|
-| `0nnn` | - | _undefined, as this depends on the machine code called, this needs backend emulation, only COSMAC VIP and DREAM6800 support this_ |
-| `00E0` | 3118 | _see below for some additional hint_ |
-| `00EE` | 50 | |
-| `1nnn` | 80 | |
-| `2nnn` | 94 | |
-| `3xnn` | 78 | _+4 if skipping_ |
-| `4xnn` | 78 | _+4 if skipping_ |
-| `5xy0` | 82 | _+4 if skipping_ |
-| `6xnn` | 74 | |
-| `7xnn` | 78 | |
-| `8xy0` | 80 | |
-| `8xy1` | 112 | |
-| `8xy2` | 112 | |
-| `8xy3` | 112 | |
-| `8xy4` | 112 | |
-| `8xy5` | 112 | |
-| `8xy6` | 112 | |
-| `8xy7` | 112 | |
-| `8xyE` | 112 | |
-| `9xy0` | 82  | _+4 if skipping_ |
-| `Annn` | 80 | |
-| `Bnnn` | 90 | _+2 on `PC` high byte change_ |
-| `Cnnn` | 104 | |
+| Opcode | Detailed Cycles | Total<br>Cycles | Notes |
+|:------:|:------------------:|----------------:|:------|
+| `0nnn` | - | - | _undefined, as this depends on the machine code called, this needs backend emulation, only COSMAC VIP and DREAM6800 support this_ |
+| `00E0` | 40 + 3078 | 3118 | _see below for some additional hint_ |
+| `00EE` | 40 + 10 | 50 | |
+| `1nnn` | 68 + 12 | 80 | |
+| `2nnn` | 68 + 26 | 94 | |
+| `3xnn` | 68 + 10 | 78 | _+4 if skipping_ |
+| `4xnn` | 68 + 10 | 78 | _+4 if skipping_ |
+| `5xy0` | 68 + 14 | 82 | _+4 if skipping_ |
+| `6xnn` | 68 + 6  | 74 | |
+| `7xnn` | 68 + 10 | 78 | |
+| `8xy0` | 68 + 12 | 80 | |
+| `8xy1` | 68 + 44 | 112 | |
+| `8xy2` | 68 + 44 | 112 | |
+| `8xy3` | 68 + 44 | 112 | |
+| `8xy4` | 68 + 44 | 112 | |
+| `8xy5` | 68 + 44 | 112 | |
+| `8xy6` | 68 + 44 | 112 | |
+| `8xy7` | 68 + 44 | 112 | |
+| `8xyE` | 68 + 44 | 112 | |
+| `9xy0` | 68 + 14 | 82 | _+4 if skipping_ |
+| `Annn` | 68 + 12 | 80 | |
+| `Bnnn` | 68 + 22 | 90 | _+2 on `PC` high byte change_ |
+| `Cnnn` | 68 + 36 | 104 | |
 | `Dxyn` | * | _see below_ | 
-| `Ex9E` | 82 | _+4 if skipping_ |
-| `ExA1` | 82 | _+4 if skipping_ |
-| `Fx07` | 78 | |
+| `Ex9E` | 68 + 14 | 82 | _+4 if skipping_ |
+| `ExA1` | 68 + 14 | 82 | _+4 if skipping_ |
+| `Fx07` | 68 + 4 + 6 | 78 | |
 | `Fx0A` | * | _see below_ |
-| `Fx15` | 78 | |
-| `Fx18` | 78 | |
-| `Fx1E` | 84 | _+6 on `I` high byte change_ |
-| `Fx29` | 88 | |
-| `Fx33` | 152 | _`+(digit sum) * 16`_
-| `Fx55` | 86 | _`+ 14 * (number of registers)`_ | 
-| `Fx65` | 86 | _`+ 14 * (number of registers)`_ | 
+| `Fx15` | 68 + 4 + 6 | 78 | |
+| `Fx18` | 68 + 4 + 6 | 78 | |
+| `Fx1E` | 68 + 4 + 12 | 84 | _+6 on `I` high byte change_ |
+| `Fx29` | 68 + 4 + 16 | 88 | |
+| `Fx33` | 68 + 4 + 80 | 152 | _`+(digit sum) * 16`_
+| `Fx55` | 68 + 4 + 14 | 86 | _`+ 14 * (number of registers)`_ | 
+| `Fx65` | 68 + 4 + 14 | 86 | _`+ 14 * (number of registers)`_ | 
+
+**NOTE:** All cycle numbers are in machine cycles. The _Detailed Cycles_ column lists
+the fetch and decoding time extra, the first is the common fetch and decode
+time, which is simply 40 machine cycles for every opcode in the `0nnn` range,
+and 68 machine cycles for all the others, then in case of `Fnnn` opcodes,
+a second dispatch stage is used, which adds another 4 machine cycles. The last
+summand is the actual opcode execution time, all of them are given as a sum
+in the _Total Cycles_ column.
 
 ## 00E0: The Expensive Clear Screen
 
@@ -124,11 +132,13 @@ The time needed for this is: `136 + lines * (46 + 20 * (x&7))` so it heavily
 depends on the amount of shifting needed.
 
 ```
-prepareCycles = 136 + lines * (46 + 20 * (x&7))
+prepareCycles = 68 + 68 + lines * (46 + 20 * (x&7))
 while prepareCycles > 0:
     addCycles(cycles left in frame)
     prepareCycle -= cycles left in frame
 ```
+
+The first 68 cycles are the fetch and decode part for Dxyn.
 
 ### Drawing Time
 
@@ -157,8 +167,9 @@ to actually implement the byte splitting.
 ## Fx0A: Waiting for a Key
 
 The key waiting is dependent on key input, so there is no
-fixed timing, but it behaves as first looping to wait
-for a key to be pressed, and the first key it sees as pressed
+fixed timing. It of course has a fetch and decode prefix of
+`68 + 4` machine cycles but then it behaves as first looping
+to wait for a key to be pressed, and the first key it sees as pressed
 it will use to wait for its release, while constantly setting
 the sound-timer to 4 in that release wait loop. When the key
 is released, it waits for the sound-timer to run down to 0 and then takes at most 10 machine cycles after the interrupt decrementing the sound timer to 0 to continue. As the outer
@@ -181,3 +192,11 @@ This work, and a lot of other of my work related to CHIP-8 builds on the work of
 **Laurence Scotford** for his work on [[Chip-8 on the COSMAC VIP|https://www.laurencescotford.net/2020/07/25/chip-8-on-the-cosmac-vip-index/]], where he in-detail explains the inner workings of the original CHIP-8 interpreter as published for the COSMAC VIP. He also did cycle analyses but after some inaccuracies, and e.g. Dxyn not being detailed enough, I still recalculated them for all opcodes again myself, but I would not have started the endeavor of making a cycle accurate high level emulated VIP CHIP-8, if it wasn't for his work. 
 
 And all the people I had fruitful discussions with, on the Emulation Development Discord.
+
+## Changelog
+
+#### 1.1, 2025-01-06
+* Added fetch and decode time details.
+
+#### 1.0, 2025-01-05
+* Initial Publish
