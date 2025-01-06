@@ -64,7 +64,7 @@ _Either logic is outside of the scope of this document as to many ways to implem
 For this type of CHIP-8 emulation, the main point
 is about where the opcode starts, not the inner opcode cycles, besides 00E0, Dxyn and Fx0A and they are described later in more detail. 
 
-| Opcode | Detailed Cycles | Total<br>Cycles | Notes |
+| Opcode | Detailed&nbsp;Cycles | Total<br>Cycles | Notes |
 |:------:|:------------------:|----------------:|:------|
 | `0nnn` | - | - | _undefined, as this depends on the machine code called, this needs backend emulation, only COSMAC VIP and DREAM6800 support this_ |
 | `00E0` | 40 + 3078 | 3118 | _see below for some additional hint_ |
