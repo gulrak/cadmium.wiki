@@ -75,7 +75,7 @@ in the _Total Cycles_ column.
 | Opcode | Detailed&nbsp;Cycles | Total<br>Cycles | Notes |
 |:------:|:------------------:|----------------:|:------|
 | `0nnn` | - | - | _undefined, as this depends on the machine code called, this needs backend emulation, only COSMAC VIP and DREAM6800 support this_ |
-| `00E0` | 40 + 3078 | 3118 | _see below for some additional hint_ |
+| `00E0` | 40 + 3078 | 3118 | _[see below](https://github.com/gulrak/cadmium/wiki/VIP-CHIP-8-Timing#00e0-the-expensive-clear-screen) for some additional hint_ |
 | `00EE` | 40 + 10 | 50 | |
 | `1nnn` | 68 + 12 | 80 | |
 | `2nnn` | 68 + 26 | 94 | |
