@@ -64,6 +64,14 @@ _Either logic is outside of the scope of this document as to many ways to implem
 For this type of CHIP-8 emulation, the main point
 is about where the opcode starts, not the inner opcode cycles, besides 00E0, Dxyn and Fx0A and they are described later in more detail. 
 
+**NOTE:** All cycle numbers are in machine cycles. The _Detailed Cycles_ column lists
+the fetch and decoding time extra, the first is the common fetch and decode
+time, which is simply 40 machine cycles for every opcode in the `0nnn` range,
+and 68 machine cycles for all the others, then in case of `Fnnn` opcodes,
+a second dispatch stage is used, which adds another 4 machine cycles. The last
+summand is the actual opcode execution time, all of them are given as a sum
+in the _Total Cycles_ column.
+
 | Opcode | Detailed&nbsp;Cycles | Total<br>Cycles | Notes |
 |:------:|:------------------:|----------------:|:------|
 | `0nnn` | - | - | _undefined, as this depends on the machine code called, this needs backend emulation, only COSMAC VIP and DREAM6800 support this_ |
@@ -102,13 +110,6 @@ is about where the opcode starts, not the inner opcode cycles, besides 00E0, Dxy
 | `Fx55` | 68 + 4 + 14 | 86 | _`+ 14 * (number of registers)`_ | 
 | `Fx65` | 68 + 4 + 14 | 86 | _`+ 14 * (number of registers)`_ | 
 
-**NOTE:** All cycle numbers are in machine cycles. The _Detailed Cycles_ column lists
-the fetch and decoding time extra, the first is the common fetch and decode
-time, which is simply 40 machine cycles for every opcode in the `0nnn` range,
-and 68 machine cycles for all the others, then in case of `Fnnn` opcodes,
-a second dispatch stage is used, which adds another 4 machine cycles. The last
-summand is the actual opcode execution time, all of them are given as a sum
-in the _Total Cycles_ column.
 
 ## 00E0: The Expensive Clear Screen
 
