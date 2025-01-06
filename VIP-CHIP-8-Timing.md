@@ -97,11 +97,11 @@ in the _Total Cycles_ column.
 | `Annn` | 68 + 12 | 80 | |
 | `Bnnn` | 68 + 22 | 90 | _+2 on `PC` high byte change_ |
 | `Cnnn` | 68 + 36 | 104 | |
-| `Dxyn` | * | _[see below](https://github.com/gulrak/cadmium/wiki/VIP-CHIP-8-Timing#dxyn-the-complicated-one)_ | 
+| `Dxyn` | * | * | _[see below](https://github.com/gulrak/cadmium/wiki/VIP-CHIP-8-Timing#dxyn-the-complicated-one)_ | 
 | `Ex9E` | 68 + 14 | 82 | _+4 if skipping_ |
 | `ExA1` | 68 + 14 | 82 | _+4 if skipping_ |
 | `Fx07` | 68 + 4 + 6 | 78 | |
-| `Fx0A` | * | _see below_ |
+| `Fx0A` | * | * | _[see below](https://github.com/gulrak/cadmium/wiki/VIP-CHIP-8-Timing#fx0a-waiting-for-a-key)_ |
 | `Fx15` | 68 + 4 + 6 | 78 | |
 | `Fx18` | 68 + 4 + 6 | 78 | |
 | `Fx1E` | 68 + 4 + 12 | 84 | _+6 on `I` high byte change_ |
