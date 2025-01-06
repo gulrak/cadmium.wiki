@@ -1,6 +1,6 @@
 # High-Level Cycle Accurate Original VIP CHIP-8
 
-_(Version 1.0, 2025-01-05, by Steffen "Gulrak" Schümann)_
+_(Version 1.1, 2025-01-06, by Steffen "Gulrak" Schümann)_
 
 Normally CHIP-8 interpreters don't strive to be cycle accurate, as this is extremely depending on the variant. Still it is possible to make a cycle accurate interpreter that will behave the same timing wise as the original interpreter on a COSMAC VIP, that is, each opcode and its time point relative to the
 VIP frame timing will be at the same time as on a real system.
