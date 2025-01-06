@@ -64,8 +64,8 @@ _Either logic is outside of the scope of this document as to many ways to implem
 For this type of CHIP-8 emulation, the main point
 is about where the opcode starts, not the inner opcode cycles, besides 00E0, Dxyn and Fx0A and they are described later in more detail. 
 
-**NOTE:** All cycle numbers are in machine cycles. The _Detailed Cycles_ column lists
-the fetch and decoding time extra, the first is the common fetch and decode
+**NOTE on fetch and decode:** All cycle numbers are in machine cycles. The _Detailed Cycles_ column lists
+the fetch and decoding time extra, the first summand is the common fetch and decode
 time, which is simply 40 machine cycles for every opcode in the `0nnn` range,
 and 68 machine cycles for all the others, then in case of `Fnnn` opcodes,
 a second dispatch stage is used, which adds another 4 machine cycles. The last
