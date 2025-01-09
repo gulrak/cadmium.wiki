@@ -18,7 +18,7 @@ time as the operating systems event system sets other granularity constraints._
 
 _Also, while I tried hard and checked with a bunch of programs, there _still_ can be bugs, so please
 don't implement critical technology with it, or use it at your own risk. But **if** you find a bug
-**please* let me know, so it can be fixed here._
+**please** let me know, so it can be fixed here._
   
 ## Startup
 
