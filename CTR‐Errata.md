@@ -1,3 +1,5 @@
+# Errata for Cowgod's Technical Reference
+
 _First of all a disclaimer: I in no way want to dwarf the effort put into the resource, it has a really nice structure and was the staple of so many people going into CHIP-8 implementation. I still think it is a great collection and is to be seen in the time it was made, when there was neither the great CHIP-8 test suite by Timendus to verify implementations, nor clearer documentation about the differences of the historical main variants that imho drove CHIP-8 and helped to let it survive until today, so it for sure has a big part in making people implement CHIP-8 dialects over the years, and I am really thankful for that._
 
 _This was originally posted as a reply on Reddit and I put it up here as a reference when people ask for clarification about some things in CTR._
