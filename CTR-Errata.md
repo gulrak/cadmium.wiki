@@ -30,5 +30,5 @@ It’s describing Dxyn with „if the sprite is positioned so part of it is outs
 
 # Masking of Lower Nibble
 
-It would be nice to mention for Ex9E, ExA1 and Fx29 that the value from Vx must be masked with 0xF as only its lower four bits are used for the opcode and programs exist that fail without it (or crash the interpreter) and alle three CHIP-8, CHIP-48 and SuperChip only use the lower for bits, and it’s mentioned in the original CHIP-8 documentation from the COSMAC VIP.
+It would be nice to mention for Ex9E, ExA1 and Fx29 that the value from Vx must be masked with 0xF as only its lower four bits are used for the opcode and programs exist that fail without it (or crash the interpreter) and all three CHIP-8, CHIP-48 and SuperChip only use the lower for bits, and it’s mentioned in the original CHIP-8 documentation from the COSMAC VIP.
 
