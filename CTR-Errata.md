@@ -6,17 +6,17 @@ _This was originally posted as a reply on Reddit and I put it up here as a refer
 
 # Math opcodes
 
-The most prominent is the wrong > check given at the 8xy5/8xy7 which ignores that subtracting equal numbers needs no borrow, but overall the 8xy4-8xyE are described to first set VF then Vx, which breaks any time x is F and also most of the times when y is F, as in case of a conflict on x the result must be the flag not the math result, and in case of Vy the operation still needs to work after setting VF.
+The most prominent issue is the wrong `>` check given at the 8xy5/8xy7 which ignores that subtracting equal numbers needs no borrow, so `>=` would be needed. Also overall the `8xy4`-`8xyE` are described to first set `VF` then `Vx`, which breaks any time `x` is `F` and also most of the times when `y` is `F`, as in case of a conflict on `x` the result must be the flag not the math result, and in case of `Vy` the operation still needs to work after setting `VF`. A common approach to implement this, is to first calculate the flag result into a temp, then set `Vx` to the math result, then set `VF` to that temp, this way the order is always correct and any `x`/`y`/`F` conflict doesn't harm the result.
 
 # General Issues
 
-The reference recommends to not use VF otherwise, which is a nice recommendation for game devs, but a misleading one for interpreter devs as some games do use it.
+The reference recommends to not use `VF` otherwise, which is a nice recommendation for game devs, but a bit misleading one for interpreter devs as some games do use it, and it enhances the risk of getting the math opcodes wrong as one assumes the conflict would not happen.
 
-Same goes for the part saying that opcodes should start at even addresses, which rarely is true for 90s programs and not even valid for 70s ones, CHIP-8 simply doesn’t care.
+Same goes for the part saying that opcodes should start at even addresses, which rarely is true for 90s programs that often have an id string after a jump and so often continue at an odd address, and is not even valid for 70s ones, there are a bunch that jump to odd addresses, CHIP-8 simply doesn’t care.
 
 # Fx0A
 
-It’s incorrect that Fx0A waits for a key to be pressed, it waits for one to be released, and there are games breaking by ignoring this.
+It’s incorrect that Fx0A waits for a key to be pressed, it waits for one to be released, and there are games breaking by ignoring this, especially when using multiple Fx0A back to back, as they trigger all together (there are a few that would e.g. skip the `GAME OVER` screen because of that).
 
 # Mixture of Variants
 
@@ -26,9 +26,9 @@ It doesn’t describe other quirks like resetting VF to 0 on 8xy1-8xy3, or the i
 
 # Dxyn
 
-It’s describing Dxyn with „if the sprite is positioned so part of it is outside the coordinates of the display, it wraps around to the opposite side of the screen“ but neither classic CHIP-8 nor CHIP-48/SuperChip have this behavior, they clip, and wrapping leads to various errors. Instead only the starting location of a sprite is wrapped, which the reference doesn’t mention.
+It’s describing Dxyn with „if the sprite is positioned so part of it is outside the coordinates of the display, it wraps around to the opposite side of the screen“ but neither classic CHIP-8 nor CHIP-48/SuperChip have this behavior, they clip, and wrapping leads to various errors. Instead only the starting location of a sprite is wrapped, which the reference doesn’t mention. XO-CHIP and the Mega8 variant MegaChip implementations where the first deliberately wrapping subsequent pixels of a sprite.
 
 # Masking of Lower Nibble
 
-It would be nice to mention for Ex9E, ExA1 and Fx29 that the value from Vx must be masked with 0xF as only its lower four bits are used for the opcode and programs exist that fail without it (or crash the interpreter) and all three CHIP-8, CHIP-48 and SuperChip only use the lower for bits, and it’s mentioned in the original CHIP-8 documentation from the COSMAC VIP.
+It would be nice to mention for Ex9E, ExA1 and Fx29 that the value from Vx must be masked with 0xF as only its lower four bits are used for the opcode and programs exist that fail without it (or crash the interpreter) and all three CHIP-8, CHIP-48 and SuperChip only use the lower for bits, and it’s mentioned in the original CHIP-8 documentation from the COSMAC VIP (there it strangely is named "LSD" - "Least Significant Digit").
 
