@@ -186,7 +186,7 @@ so if the number is `123` than the sum is `1 + 2 + 3 = 6`.
 
 ## Acknowledgements
 
-This work, and a lot of other of my work related to CHIP-8 builds on the work of others, and I want to thank them for their groundwork that made my life so much easier:
+This work, and a lot of other of my work related to CHIP-8, builds on the work of others, and I want to thank them for their groundwork that made my life so much easier:
 
 **Gooitzen S. van der Wal** and **J. W. Wentworth**, who analyzed and documented the working of the CHIP-8 interpreter on the COSMAC VIP and the operating system in its 512 byte ROM in [[VIPER Volume I, Issue 2|https://github.com/mattmikolay/viper/blob/master/volume1/issue2.pdf]], August 1978 and [[VIPER Volume I, Issue 3|https://github.com/mattmikolay/viper/blob/master/volume1/issue3.pdf]], September 1978. (And thanks to *Matt Mikolay* for putting up the scans for non-commercial use.)
 
