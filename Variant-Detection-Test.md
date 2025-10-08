@@ -1,3 +1,5 @@
+![CHIP-8 Detection Results](https://chip8.gulrak.net/img/variant-detect-v1.3-chip-8.png)
+
 This test is a by-product of my work on a "universal-binary" game, that detects and uses the capabilities of the platform it is loaded into.
 
 # The Integrated Quirks Test
