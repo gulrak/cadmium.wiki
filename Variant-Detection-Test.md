@@ -1,0 +1,72 @@
+This test is a by-product of my work on a "universal-binary" game, that detects and uses the capabilities of the platform it is loaded into.
+
+# The Integrated Quirks Test
+
+For variants that use the start address of 0x200, the variant detection test also runs a set of quirks tests, similar to the tests in the CHIP-8 test suite quirks test, this test gives results on the most relevant quirks:
+
+## Overview
+
+All quirks test outputs consist of the short name of the quirk in three letters, a detection result, and optional a conformance rating.
+
+* The three letters are `VFR`, `MEM`, `SHF`, `JMP`, `DWT` and `WRP`. See below for each quirk and the meaning.
+* The detection result varies from quirk to quirk, in its easiest form it is `+` for an enabled quirk and `-` for a disabled one. A `?` shows an error in the implementation, but for some quirks the detection result or error can be one or two letters/digits to further help debugging.
+* The conformance rating gives either a checkmark if the detected behavior is correct for the detected variant, or an `x` if not. In case of two letter/digit error reports no conformance rating is given and an `x` is implied to fit the screen space.
+ 
+## VF-Reset (VFR)
+
+### Opcodes: `8xy1`, `8xy2`, `8xy3`
+### Possible results:
+* `VFR+` This implementation resets VF on AND/OR/XOR operations.
+* `VFR-` This implementation keeps VF intact on AND/OR/XOR operations.
+* `VFR?` This implementation behaves inconsistent over the operations, some reset VF, some don't.
+  
+### Description
+On original CHIP-8 and a number of derived variants for the COSMAC VIP, the AND/OR/XOR operations reset VF to 0. This is a side effect from the way they are implemented together with the other math operations in group 8, apart from `8xy0`. They are all based on generating a small subroutine on the stack (just two 1802 instructions) and executing it, then setting `VF` to the state of the 1802 flag register `DF`.
+
+Most non-1902 based variants do not implement this behavior for the AND/OR(XOR operations, and thus this became a quirk.
+
+
+## Memory (MEM)
+
+### Opcodes: `Fx55`, `Fx65`
+### Possible results:
+* `MEM0` This implementation keeps the index register `I` unchanged.
+* `MEMX` This implementation increments the index register `I`  by `x`.
+* `MEM1` This implementation increments the index register `I`  by `x+1`.
+* `MEM?` This implementation behaves either inconsistent or the increment could not be detected, so it's none of the above.
+  
+### Description
+The original implementation CHIP-8 on the COSMAC VIP and most on that platform increment the index register on load/save operations by `x+1`, so the index register points to the first byte after the read/written bytes. When CHIP-48 on the HP-48SX was published, it
+just incremented by `x` so the index register would point to the last byte read/written. This was kept in SuperCHIP v1.0, but changed in SuperCHIP v1.1 where no change of the index register happens at all. XO-CHIP went "back to the roots" and reimplemented the original behavior. 
+
+## Shifting (SHF)
+
+### Opcodes: `8xy6`, `8xyE`
+### Possible results:
+* `SHF+` This implementation ignores `y` and simply shifts `Vx` by one bit.
+* `SHF-` This implementation sets `Vx` to `Vy` and shifts that by one bit.
+* `SHF?` This implementation inconsistently uses either method or shift is broken.
+  
+### Description
+The original implementation CHIP-8 on the COSMAC VIP and most on that platform use the value from `Vy` to shift it and set the result to `Vx` and `VF`. The implementations on the HP-48SX stopped using `Vy` and just shifted `Vx`. Programmers that want to write portable
+code that supports those variants and the original behavior use the shift opcodes always with the same register for `Vx` and `Vy` so it behaves the same on all of them.
+
+
+## Jump0 (JMP)
+
+### Opcodes: `Bnnn`, `Bxnn`
+### Possible results:
+* `JMP-` This implementation jumps to `nnn + V0`.
+* `JMP+` This implementation jumps to `xnn + Vx`.
+* `JMP?` This implementation jumps to `nnn + V0 + 0x200` (that is RS-M8001 MegaChip behavior, any other wrong behavior will crash the test and can not be detected)
+  
+### Description
+The original implementation CHIP-8 on the COSMAC VIP jumps to `nnn + V0` making this a usable indexed jump feature, albeit its still rare use. When CHIP-48 on the HP-48SX was published, it
+(probably, due to an error) jumped to `nnn` plus the register with the number of the most significant nibble of that address, so it was much harder to use as the register was depending on the base address. People basically stopped using it on CHIP-48/SuperCHIP. XO-CHIP brought
+back the more useful original behavior.
+
+## Display Wait (DWT)
+
+## Wrapping (WRP)
+
+
