@@ -90,3 +90,6 @@ The original implementation CHIP-8 on the COSMAC VIP, and most on that platform,
 * `WRPH` This implementation only wraps draws in hires (128x64).
 * `WRPP` This is a HP-48SX SuperCHIP v1.1 behavior that doesn't wrap but has collision behavior counts rows collided and clipped on the bottom in `VF` instead of just collisions leading to `VF=1`.
 * `WRP?` The exact behavior could not be recognized but is none of the above.
+
+### Description
+In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wrapped. Besides that, the subsequent pixels drawn are clipped on most variants. Mainly XO-CHIP introduced wrapping as default, so sprite pixels wrap around the screen to the other side, same  position on the non-wrapped axis. A bunch of new implementations get this wrong, so the test tries to help in detecting inconsistencies in regards to wrapping/clipping.
