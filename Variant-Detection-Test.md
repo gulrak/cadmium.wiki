@@ -36,7 +36,7 @@ Most non-1902 based variants do not implement this behavior for the AND/OR(XOR o
 * `MEM?` This implementation behaves either inconsistent or the increment could not be detected, so it's none of the above.
   
 ### Description
-The original implementation CHIP-8 on the COSMAC VIP and most on that platform increment the index register on load/save operations by `x+1`, so the index register points to the first byte after the read/written bytes. When CHIP-48 on the HP-48SX was published, it
+The original implementation CHIP-8 on the COSMAC VIP, and most on that platform, increment the index register on load/save operations by `x+1`, so the index register points to the first byte after the read/written bytes. When CHIP-48 on the HP-48SX was published, it
 just incremented by `x` so the index register would point to the last byte read/written. This was kept in SuperCHIP v1.0, but changed in SuperCHIP v1.1 where no change of the index register happens at all. XO-CHIP went "back to the roots" and reimplemented the original behavior. 
 
 ## Shifting (SHF)
@@ -48,7 +48,7 @@ just incremented by `x` so the index register would point to the last byte read/
 * `SHF?` This implementation inconsistently uses either method or shift is broken.
   
 ### Description
-The original implementation CHIP-8 on the COSMAC VIP and most on that platform use the value from `Vy` to shift it and set the result to `Vx` and `VF`. The implementations on the HP-48SX stopped using `Vy` and just shifted `Vx`. Programmers that want to write portable
+The original implementation CHIP-8 on the COSMAC VIP, and most on that platform, use the value from `Vy` to shift it and set the result to `Vx` and `VF`. The implementations on the HP-48SX stopped using `Vy` and just shifted `Vx`. Programmers that want to write portable
 code that supports those variants and the original behavior use the shift opcodes always with the same register for `Vx` and `Vy` so it behaves the same on all of them.
 
 
@@ -67,6 +67,24 @@ back the more useful original behavior.
 
 ## Display Wait (DWT)
 
+### Opcodes: `Dxyn`
+### Possible results:
+* `DWT-` This implementation doesn't wait at all.
+* `DWTL` This implementation limits drawing to one draw per frame in lores mode (64x32).
+* `DWTH` This implementation limits drawing to one draw per frame in hires mode (128x64).
+* `DWTB` This implementation limits drawing to one draw per frame in lores and hires mode (probably a bug).
+* `DWT?` The behavior fits none of the above, surely a bug.
+  
+### Description
+The original implementation CHIP-8 on the COSMAC VIP, and most on that platform, start a draw by waiting for the end of the frame interrupt, at the end of the visible pixel area. This is done to minimize tearing effects in animations. As the actual drawing of a bitmap could take longer than a screen, this technique was not perfect. CHIP-48 didn't have such an issue but as the CPU of the HP-48SX calculator was faster, it still limited the drawing to one operation per frame, to better mimic the original speed. With SuperCHIP, this behavior was only kept for the lores mode, and the extended or hires mode ran as fast as the calculator could. XO-CHIP doesn't wait by default, as modern games often pace by use of the delay timer, not by drawing limits.
+
 ## Wrapping (WRP)
 
-
+### Opcodes: `Dxyn`
+### Possible results:
+* `WRP-` This implementation doesn't wrap (apart from the initial coordinates).
+* `WRP+` This implementation wraps initial coordinates _and_ subsequent pixels of draws.
+* `WRPL` This implementation only wraps draws in lores (64x32).
+* `WRPH` This implementation only wraps draws in hires (128x64).
+* `WRPP` This is a HP-48SX SuperCHIP v1.1 behavior that doesn't wrap but has collision behavior counts rows collided and clipped on the bottom in `VF` instead of just collisions leading to `VF=1`.
+* `WRP?` The exact behavior could not be recognized but is none of the above.
