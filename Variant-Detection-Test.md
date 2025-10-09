@@ -93,8 +93,9 @@ The original implementation CHIP-8 on the COSMAC VIP, and most on that platform,
 * `WRPOH` This implementation doesn't wrap the origin on hires.
 * `WRPWL` This implementation has broken or inconsistent wrapping/clipping on lores.
 * `WRPWH` This implementation has broken or inconsistent wrapping/clipping on hires.
-* `WRPWB` This implementation has broken or inconsistent wrapping/clipping on lores and hires.
-* `WRP?` The exact behavior could not be recognized but is none of the above.
+* `WRP?` The exact behavior could not be recognized or is none of the above.
+
+**NOTE:** There is the special case of CHIP-10, which doesn't wrap or clip subsequent pixels but just draws them in the next line, ignoring boundaries. This gets a `WRP?` with a checkmark as it is the expected CHIP-10 behavior.
 
 ### Description
 In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wrapped. Besides that, the subsequent pixels drawn are clipped on most variants. Mainly XO-CHIP introduced wrapping as default, so sprite pixels wrap around the screen to the other side, same  position on the non-wrapped axis. A bunch of new implementations get this wrong, so the test tries to help in detecting inconsistencies in regards to wrapping/clipping.
