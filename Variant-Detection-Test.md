@@ -86,9 +86,14 @@ The original implementation CHIP-8 on the COSMAC VIP, and most on that platform,
 ### Possible results:
 * `WRP-` This implementation doesn't wrap (apart from the initial coordinates).
 * `WRP+` This implementation wraps initial coordinates _and_ subsequent pixels of draws.
-* `WRPL` This implementation only wraps draws in lores (64x32).
-* `WRPH` This implementation only wraps draws in hires (128x64).
+* `WRPL` This implementation only wraps draws in lores (64x32), probably a bug.
+* `WRPH` This implementation only wraps draws in hires (128x64), probably a bug.
 * `WRPP` This is a HP-48SX SuperCHIP v1.1 behavior that doesn't wrap but has collision behavior counts rows collided and clipped on the bottom in `VF` instead of just collisions leading to `VF=1`.
+* `WRPOL` This implementation doesn't wrap the origin on lores.
+* `WRPOH` This implementation doesn't wrap the origin on hires.
+* `WRPWL` This implementation has broken or inconsistent wrapping/clipping on lores.
+* `WRPWH` This implementation has broken or inconsistent wrapping/clipping on hires.
+* `WRPWB` This implementation has broken or inconsistent wrapping/clipping on lores and hires.
 * `WRP?` The exact behavior could not be recognized but is none of the above.
 
 ### Description
