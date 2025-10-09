@@ -2,6 +2,26 @@
 
 This test is a by-product of my work on a "universal-binary" game, that detects and uses the capabilities of the platform it is loaded into.
 
+It currently tries to detect the following variants:
+* CHIP-8
+* CHIP-8 TPD *
+* CHIP-8 FPD *
+* CHIP-8x *
+* CHIP-8x TPD *
+* CHIP-8x FPD *
+* CHIP-10
+* CHIP-48
+* SUPER-CHIP 1.0 BETA
+* SUPER-CHIP 1.0
+* SUPER-CHIP 1.1
+* SCHIP-MODERN
+* RS-M8001 MC8
+* MC8-MODERN
+* XO-CHIP
+
+\*) These variants will only be shown by name but no quirks test is done. 
+
+
 # The Integrated Quirks Test
 
 For variants that use the start address of 0x200, the variant detection test also runs a set of quirks tests, similar to the tests in the CHIP-8 test suite quirks test, this test gives results on the most relevant quirks:
