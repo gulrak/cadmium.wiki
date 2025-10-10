@@ -4,7 +4,7 @@ This test is a by-product of my work on a "universal-binary" game, that detects 
 
 ## Current Version
 
-**[Variant Detection Test v1.3](https://chip8.gulrak.net/downloads/variant-detection-1.3.ch8)**
+**Download:** **[Variant Detection Test v1.3](https://chip8.gulrak.net/downloads/variant-detection-1.3.ch8)**
 
 It currently tries to detect the following variants:
 * CHIP-8
