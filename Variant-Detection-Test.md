@@ -119,3 +119,29 @@ The original implementation CHIP-8 on the COSMAC VIP, and most on that platform,
 
 ### Description
 In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wrapped. Besides that, the subsequent pixels drawn are clipped on most variants. Mainly XO-CHIP introduced wrapping as default, so sprite pixels wrap around the screen to the other side, same  position on the non-wrapped axis. A bunch of new implementations get this wrong, so the test tries to help in detecting inconsistencies in regards to wrapping/clipping.
+
+# Example Result Gallery
+
+## HP-48SX Calculator
+
+### CHIP-48
+
+![CHIP-48 on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-chip-48.jpg)
+
+### SuperCHIP-1.0 (BETA)
+
+The accidental release of an early version of SuperCHIP-1.0 with Fx29 giving small and big font sprites.
+
+![SuperCHIP-1.0-Beta on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-schip-1.0-beta.jpg)
+
+### SuperCHIP-1.0
+
+The actual finished version v1.0 of SuperCHIP-1.0 about an hour later.
+
+![SuperCHIP-1.0 on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-schip-1.0.jpg)
+
+### SuperCHIP-1.1
+
+The updated version from a couple of days later, the most relevant SuperCHIP variant out there.
+
+![SuperCHIP-1.1 on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-schip-1.1.jpg)
