@@ -166,3 +166,9 @@ The original, first released MegaChip emulator by Revival Studios.
 The (to my knowledge) second implementation of MegaChip by Ready4Next, closer to what the test names MC8-MODERN.
 
 ![Mega8 Detection Result](https://chip8.gulrak.net/img/mega8_vdt-1.3.png)
+
+### MC8-MODERN
+
+This is MC8-MODERN as implemented by Cadmium. Due to the lack of some details in the original specs and implementations, there is some leverage on how to fill the gaps, and it is my take on staying close to the originals but filling the gaps, ymmv.
+
+![MC8-MODERN Detection Result](https://chip8.gulrak.net/img/mc8-modern-cadmium.png)
