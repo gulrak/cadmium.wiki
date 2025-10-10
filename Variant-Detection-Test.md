@@ -146,13 +146,30 @@ CHIP-8 with two page display (64x64), from #VIPER-V1-I3, by Andy Modla and Jef W
 
 ![CHIP-8 2P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-tpd-vip.png)
 
-### CHIP-8 Four Page Display (, also often called HI-RES-CHIP-8, abbreviated as 4P here)
 
-CHIP-8 with four page display (64x128), from #VIPER-V2-I6, by Tom Swan, 1980
+# CHIP-8X
+
+An official update to CHIP-8 by RCA, requiring the hardware extensions VP-590 and VP-595, 1980
 
 **Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
 
-![CHIP-8 4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-fpd-vip.png)
+![CHIP-8X on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8x-vip.png)
+
+# CHIP-8X Two Page Display (64x64)
+
+A modified version of CHIP-8X to use two page display (64x64), from #VIPER-V4-I3, by by Andy Modle and Jef Winsor
+
+**Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
+
+![CHIP-8X-2P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8x-tpd-vip.png)
+
+# CHIP-8X Four Page Display (64x128)
+
+A modified version of CHIP-8X for the four page display mode (64x128), from #VIPER-V4-I3, by Tom Swan, sadly not actually working as described due to an implementation bug
+
+**Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
+
+![CHIP-8X-4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8x-4pd-vip.png)
 
 ## HP-48SX Calculator
 
@@ -198,3 +215,12 @@ The (to my knowledge) second implementation of MegaChip by Ready4Next, closer to
 This is MC8-MODERN as implemented by Cadmium. Due to the lack of some details in the original specs and implementations, there is some leverage on how to fill the gaps, and it is my take on staying close to the originals but filling the gaps, ymmv.
 
 ![MC8-MODERN Detection Result](https://chip8.gulrak.net/img/mc8-modern-cadmium.png)
+
+## XO-CHIP
+
+A modern extension to SUPER-CHIP supporting colors and actual sound first implemented in Octo by John Earnest, 2014
+
+### Octo
+
+![XO-CHIP on Octo Detection Result](https://chip8.gulrak.net/img/xo-chip-octo.png)
+
