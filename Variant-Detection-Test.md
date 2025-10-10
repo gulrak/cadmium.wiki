@@ -159,4 +159,4 @@ The original, first released MegaChip emulator by Revival Studios.
 
 The (to my knowledge) second implementation of MegaChip by Ready4Next, closer to what the test names MC8-MODERN.
 
-![Mega8 Detection Result](https://chip8.gulrak.net/img/mega8_vdt1.3.png)
+![Mega8 Detection Result](https://chip8.gulrak.net/img/mega8_vdt-1.3.png)
