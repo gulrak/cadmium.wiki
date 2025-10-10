@@ -2,6 +2,10 @@
 
 This test is a by-product of my work on a "universal-binary" game, that detects and uses the capabilities of the platform it is loaded into.
 
+## Current Version
+
+**[Variant Detection Test v1.3](https://chip8.gulrak.net/downloads/variant-detection-1.3.ch8)**
+
 It currently tries to detect the following variants:
 * CHIP-8
 * CHIP-8 TPD *
