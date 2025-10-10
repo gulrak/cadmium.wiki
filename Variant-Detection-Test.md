@@ -145,3 +145,18 @@ The actual finished version v1.0 of SuperCHIP-1.0 about an hour later.
 The updated version from a couple of days later, the most relevant SuperCHIP variant out there.
 
 ![SuperCHIP-1.1 on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-schip-1.1.jpg)
+
+
+## MegaChip
+
+### RS-M8001 MegaChip.exe
+
+The original, first released MegaChip emulator by Revival Studios.
+
+![RS-M8001 Detection Result](https://chip8.gulrak.net/img/rs-m8001.png)
+
+### Mega8
+
+The (to my knowledge) second implementation of MegaChip by Ready4Next, closer to what the test names MC8-MODERN.
+
+![Mega8 Detection Result](https://chip8.gulrak.net/img/mega8_vdt1.3.png)
