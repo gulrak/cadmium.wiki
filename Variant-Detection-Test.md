@@ -142,8 +142,17 @@ The classic original interpreter developed for the COSMAC VIP by Joseph Weisbeck
 
 CHIP-8 with two page display (64x64), from #VIPER-V1-I3, by Andy Modla and Jef Winsor, 1979
 
+**Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
+
 ![CHIP-8 2P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-tpd-vip.png)
 
+### CHIP-8 Four Page Display (, also often called HI-RES-CHIP-8, abbreviated as 4P here)
+
+CHIP-8 with four page display (64x128), from #VIPER-V2-I6, by Tom Swan, 1980
+
+**Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
+
+![CHIP-8 4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-fpd-vip.png)
 
 ## HP-48SX Calculator
 
