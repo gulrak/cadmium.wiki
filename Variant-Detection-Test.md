@@ -124,6 +124,12 @@ In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wr
 
 ## HP-48SX Calculator
 
+### CHIP-8
+
+The classic original interpreter developed for the COSMAC VIP by Joseph Weisbecker, 1977
+
+![CHIP-8 on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-vip.png)
+
 ### CHIP-48
 
 ![CHIP-48 on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-chip-48.jpg)
