@@ -122,13 +122,30 @@ In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wr
 
 # Example Result Gallery
 
-## HP-48SX Calculator
+## COSMAC VIP Based Variants
+
+Sadly no results from real hardware yet, only an emulated VIP (in this case Cadmium).
 
 ### CHIP-8
 
 The classic original interpreter developed for the COSMAC VIP by Joseph Weisbecker, 1977
 
 ![CHIP-8 on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-vip.png)
+
+### CHIP-10
+
+128x64 CHIP-8 from #VIPER-V1-I7 and #IpsoFacto-I10, by Ben H. Hutchinson, Jr., 1979
+
+![CHIP-10 on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-10-vip.png)
+
+### CHIP-8 Two Page Display (abbreviated as 2P here)
+
+CHIP-8 with two page display (64x64), from #VIPER-V1-I3, by Andy Modla and Jef Winsor, 1979
+
+![CHIP-8 2P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-tpd-vip.png)
+
+
+## HP-48SX Calculator
 
 ### CHIP-48
 
