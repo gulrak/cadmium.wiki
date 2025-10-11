@@ -126,6 +126,15 @@ The original implementation CHIP-8 on the COSMAC VIP, and most on that platform,
 ### Description
 In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wrapped. Besides that, the subsequent pixels drawn are clipped on most variants. Mainly XO-CHIP introduced wrapping as default, so sprite pixels wrap around the screen to the other side, same  position on the non-wrapped axis. A bunch of new implementations get this wrong, so the test tries to help in detecting inconsistencies in regards to wrapping/clipping.
 
+
+# The Detection Process
+
+The following diagram tries to visualize the decision tree used to detect the various variants. It can help if the test doesn't detect the expected and configured variant in an emulator.
+
+![Variant Detection Process](https://chip8.gulrak.net/img/variant-detection.svg)
+
+
+
 # Example Result Gallery
 
 ## COSMAC VIP Based Variants
