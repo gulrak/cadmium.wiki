@@ -184,7 +184,7 @@ A modified version of CHIP-8X for the four page display mode (64x128), from #VIP
 
 **Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
 
-![CHIP-8X-4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8x-4pd-vip.png)
+![CHIP-8X-4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8x-fpd-vip.png)
 
 ## HP-48SX Calculator
 
