@@ -2,9 +2,11 @@
 
 This test is a by-product of my work on a "universal-binary" game, that detects and uses the capabilities of the platform it is loaded into.
 
-## Current Version: v1.3
+## Current Version: v1.3.1
 
-**Download:** **[Variant Detection Test v1.3](https://chip8.gulrak.net/downloads/variant-detection-1.3.ch8)** ([Source](https://chip8.gulrak.net/downloads/variant-detection-1.3.zip), needs Chiplet to build)
+(Note, it is the same detection code, so it displays as "v1.3" in the screens, it just fixes a sprite graphics bug.)
+
+**Download:** **[Variant Detection Test v1.3.1](https://chip8.gulrak.net/downloads/variant-detection-1.3.1.ch8)** ([Source](https://chip8.gulrak.net/downloads/variant-detection-1.3.1.zip), needs Chiplet to build)
 
 ## Supported Variants
 
@@ -161,6 +163,13 @@ CHIP-8 with two page display (64x64), from #VIPER-V1-I3, by Andy Modla and Jef W
 
 ![CHIP-8 2P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-tpd-vip.png)
 
+### CHIP-8 Four Page Display (abbreviated as 4P here, also called HI-RES-CHIP-8)
+
+CHIP-8 with four page display (64x128), from #VIPER-V2-I6, by Tom Swan, 1980
+
+**Note:** As with all variants not loading to 0x200, this sadly doesn't have quirks checks active.
+
+![CHIP-8 4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-fpd-vip.png)
 
 # CHIP-8X
 
