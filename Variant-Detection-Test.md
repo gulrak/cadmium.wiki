@@ -249,6 +249,9 @@ This is MC8-MODERN as implemented by Cadmium. Due to the lack of some details in
 
 Modern SUPER-CHIP interpretation as done in Octo by John Earnest, 2014
 
+**Note:** While this is Octos behavior for SCHIP, setting Octo to SCHIP and running the variant detection program will still detect XO-CHIP, as Octo doesn't deactivate the XO-CHIP extensions, so still does long-skips over `F000 nnnn`. The test therefore correctly
+concludes it is actually an XO-CHIP and just complains about the quirks being all wrong. 
+
 ### SCHIP-MODERN on Cadmium
 
 ![SCHIP-MODERN Detection Result](https://chip8.gulrak.net/img/schip-modern-cadmium.png)
