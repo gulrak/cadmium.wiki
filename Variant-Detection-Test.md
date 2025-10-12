@@ -12,6 +12,7 @@ It currently tries to detect the following variants:
 * CHIP-8
 * CHIP-8 TPD *
 * CHIP-8 FPD *
+* CHIP-8E
 * CHIP-8x *
 * CHIP-8x TPD *
 * CHIP-8x FPD *
@@ -169,6 +170,12 @@ CHIP-8 with four page display (64x128), from #VIPER-V2-I6, by Tom Swan, 1980
 
 ![CHIP-8 4P on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8-fpd-vip.png)
 
+### CHIP-8E
+
+CHIP-8 rewritten and extended by Gilles Detillieux, from #VIPER-V2-8+9, 1980
+
+![CHIP-8E on an emulated COSMAC VIP Detection Result](https://chip8.gulrak.net/img/chip-8e-vip.png)
+
 # CHIP-8X
 
 An official update to CHIP-8 by RCA, requiring the hardware extensions VP-590 and VP-595, 1980
@@ -217,7 +224,6 @@ The updated version from a couple of days later, the most relevant SuperCHIP var
 
 ![SuperCHIP-1.1 on HP-48SX Detection Result](https://chip8.gulrak.net/img/hp-48sx-schip-1.1.jpg)
 
-
 ## MegaChip
 
 ### RS-M8001 MegaChip.exe
@@ -237,6 +243,16 @@ The (to my knowledge) second implementation of MegaChip by Ready4Next, closer to
 This is MC8-MODERN as implemented by Cadmium. Due to the lack of some details in the original specs and implementations, there is some leverage on how to fill the gaps, and it is my take on staying close to the originals but filling the gaps, ymmv.
 
 ![MC8-MODERN Detection Result](https://chip8.gulrak.net/img/mc8-modern-cadmium.png)
+
+
+## Modern SuperCHIP
+
+Modern SUPER-CHIP interpretation as done in Octo by John Earnest, 2014
+
+### SCHIP-MODERN on Cadmium
+
+![SCHIP-MODERN Detection Result](https://chip8.gulrak.net/img/schip-modern-cadmium.png)
+
 
 ## XO-CHIP
 
