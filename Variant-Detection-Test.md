@@ -87,6 +87,7 @@ code that supports those variants and the original behavior use the shift opcode
 ### Possible results:
 * `JMP-` This implementation jumps to `nnn + V0`.
 * `JMP+` This implementation jumps to `xnn + Vx`.
+* `JMPR` This implementation implements CHIP-8E relative jumping, and is probably CHIP-8E.
 * `JMP?` This implementation jumps to `nnn + V0 + 0x200` (that is RS-M8001 MegaChip behavior, any other wrong behavior will crash the test and can not be detected)
   
 ### Description
