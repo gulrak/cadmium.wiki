@@ -2,11 +2,9 @@
 
 This test is a by-product of my work on a "universal-binary" game, that detects and uses the capabilities of the platform it is loaded into.
 
-## Current Version: v1.3.1
+## Current Version: v1.4
 
-(Note, it is the same detection code, so it displays as "v1.3" in the screens, it just fixes a sprite graphics bug.)
-
-**Download:** **[Variant Detection Test v1.3.1](https://chip8.gulrak.net/downloads/variant-detection-1.3.1.ch8)** ([Source](https://chip8.gulrak.net/downloads/variant-detection-1.3.1.zip), needs Chiplet to build)
+**Download:** **[Variant Detection Test v1.4](https://chip8.gulrak.net/downloads/variant-detection-1.4.ch8)** ([Source](https://chip8.gulrak.net/downloads/variant-detection-1.4.zip), needs Chiplet to build)
 
 ## Supported Variants
 
@@ -133,7 +131,7 @@ In CHIP-8 the main rule that is set is, that the origin of the `Dxyn` draw is wr
 
 The following diagram tries to visualize the decision tree used to detect the various variants. It can help if the test doesn't detect the expected and configured variant in an emulator.
 
-![Variant Detection Process](https://chip8.gulrak.net/img/variant-detection.svg)
+![Variant Detection Process](https://chip8.gulrak.net/img/variant-detection-1.4.svg)
 
 
 
