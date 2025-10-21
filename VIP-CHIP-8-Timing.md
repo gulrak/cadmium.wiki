@@ -149,13 +149,13 @@ is then calculated during drawing:
 In pseudo-code:
 
 ```
-drawingCycles = 24;
+drawingCycles = 26;
 for each line not clipped:
     col1 = col2 = 0
     if first byte of line collides:
-        col1 = 1
+        col1 = 4
     if second byte of line collides:
-        col2 = 1
+        col2 = 4
     drawingCycles += (34 + col1 + (x < 56 ? 16 : 0) + col2)
 addCycles(drawingCycles)
 ```
