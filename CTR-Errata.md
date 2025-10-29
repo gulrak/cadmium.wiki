@@ -6,7 +6,22 @@ _This was originally posted as a reply on Reddit and I put it up here as a refer
 
 # Math opcodes
 
-The most prominent issue is the wrong `>` check given at the 8xy5/8xy7 which ignores that subtracting equal numbers needs no borrow, so `>=` would be needed. Also overall the `8xy4`-`8xyE` are described to first set `VF` then `Vx`, which breaks any time `x` is `F` and also most of the times when `y` is `F`, as in case of a conflict on `x` the result must be the flag not the math result, and in case of `Vy` the operation still needs to work after setting `VF`. A common approach to implement this, is to first calculate the flag result into a temp, then set `Vx` to the math result, then set `VF` to that temp, this way the order is always correct and any `x`/`y`/`F` conflict doesn't harm the result.
+## Wrong Borrow Handling
+The most significant mistake is in the borrow check for `8xy5` and `8xy7`. The reference uses `>` when it should use `>=`. Subtracting equal values does **not** borrow, so the flag must indicate “no borrow” in that case. Concretely: for `8xy5` (`Vx = Vx - Vy`), set `VF = 1` when `Vx >= Vy`, otherwise `VF = 0`. For `8xy7` (`Vx = Vy - Vx`), set `VF = 1` when `Vy >= Vx`, otherwise `VF = 0`.
+
+## No Indication of Vx/VF Order Issues
+A second, overall issue affects all opcodes `8xy4`-`8xyE`: the document says to set `VF` before writing `Vx`. That ordering is unsafe. It breaks whenever `x = F` (writing to Vx would overwrite the flag you just set), and it often breaks when `y = F` (the operation must still work even after VF is set). The robust approach is: compute the flag into a temporary, compute the arithmetic/logic result, write the result to Vx, and only then write the temporary to VF. This guarantees correct behavior and avoids any x/y/F conflicts.
+
+An example `8xy4` in C, based on this temporary variable approach might look like this:
+```c
+void op_8xy4(uint8_t x, uint8_t y, uint8_t V[16]) {
+    // Compute everything first, before touching Vx or VF.
+    uint16_t sum   = V[x] + V[y];
+    uint8_t  carry = (sum > 0xFF) ? 1 : 0;
+    V[x] = sum;
+    V[0xF] = carry;
+}
+```
 
 # General Issues
 
@@ -26,7 +41,12 @@ It doesn’t describe other quirks like resetting VF to 0 on 8xy1-8xy3, or the i
 
 # Dxyn
 
-It’s describing Dxyn with „if the sprite is positioned so part of it is outside the coordinates of the display, it wraps around to the opposite side of the screen“ but neither classic CHIP-8 nor CHIP-48/SuperChip have this behavior, they clip, and wrapping leads to various errors. Instead only the starting location of a sprite is wrapped, which the reference doesn’t mention. XO-CHIP and the Mega8 variant MegaChip implementations where the first deliberately wrapping subsequent pixels of a sprite.
+The reference claims that `Dxyn` wraps sprites that extend past the right or bottom edge (“_if the sprite is positioned so part of it is outside the coordinates of the display, it wraps around to the opposite side of the screen_”). That’s not how classic CHIP-8, CHIP-48, or SuperChip behave. On these machines, pixels that would land outside the display are clipped—they are simply not drawn. Treating them as wrapping causes visual glitches and gameplay bugs in original programs.
+
+What is wrapped is only the starting position. The draw origin (`Vx`, `Vy`) is taken modulo the display size, and then the sprite is drawn from there. After that, any sprite pixels that would cross the display boundary are clipped rather than wrapped. In other words: wrap the origin, don’t wrap the scanlines.
+
+There are variants that deliberately support wraparound drawing. XO-CHIP and the Mega8 mode of some MegaChip implementations allow sprite pixels to wrap across edges during the drawing. Emulators should make this behavior quirk-dependent or variant dependent.
+
 
 # Masking of Lower Nibble
 
