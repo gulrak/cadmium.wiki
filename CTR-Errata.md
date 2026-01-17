@@ -16,11 +16,10 @@ An example `8xy4` in C, based on this temporary variable approach might look lik
 ```c
 // Addition
 void op_8xy4(uint8_t x, uint8_t y, uint8_t V[16]) {
-    // Compute everything first, before touching Vx or VF.
+    // Compute (16bit) sum first, before touching Vx or VF.
     uint16_t sum   = V[x] + V[y];
-    uint8_t  carry = (sum > 0xFF) ? 1 : 0;
     V[x] = sum;
-    V[0xF] = carry;
+    V[0xF] = (sum > 0xFF) ? 1 : 0;;
 }
 ```
 
