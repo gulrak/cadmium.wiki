@@ -14,6 +14,7 @@ A second, overall issue affects all opcodes `8xy4`-`8xyE`: the document says to 
 
 An example `8xy4` in C, based on this temporary variable approach might look like this:
 ```c
+// Addition
 void op_8xy4(uint8_t x, uint8_t y, uint8_t V[16]) {
     // Compute everything first, before touching Vx or VF.
     uint16_t sum   = V[x] + V[y];
@@ -22,6 +23,21 @@ void op_8xy4(uint8_t x, uint8_t y, uint8_t V[16]) {
     V[0xF] = carry;
 }
 ```
+
+Another approach would be to put `Vx` and `Vy` into temps and then be safe to use them:
+
+```c
+// Subtraction
+void op_8xy5(uint8_t x, uint8_t y, uint8_t V[16]) {
+    // Save Vx and Vy first, before touching Vx or VF.
+    uint8_t vx = V[x];
+    uint8_t vy = V[y];
+    V[x] = vx - vy;
+    V[0xF] = vx >= vy ? 1 : 0;
+}
+```
+
+Both approaches can be adapted to any of the 8xy4 to 8xyE opcodes.
 
 # General Issues
 
