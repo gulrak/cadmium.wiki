@@ -52,7 +52,7 @@ All quirks test outputs consist of the short name of the quirk in three letters,
 ### Description
 On original CHIP-8 and a number of derived variants for the COSMAC VIP, the AND/OR/XOR operations reset VF to 0. This is a side effect from the way they are implemented together with the other math operations in group 8, apart from `8xy0`. They are all based on generating a small subroutine on the stack (just two 1802 instructions) and executing it, then setting `VF` to the state of the 1802 flag register `DF`.
 
-Most non-1902 based variants do not implement this behavior for the AND/OR(XOR operations, and thus this became a quirk.
+Most non-CDP1802 based variants do not implement this behavior for the AND/OR(XOR operations, and thus this became a quirk.
 
 
 ## Memory (MEM)
