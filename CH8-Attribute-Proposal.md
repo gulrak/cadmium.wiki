@@ -100,7 +100,7 @@ If neither `02` nor `04` is set, I += X + 1.
   configuration.
 - Emulations of the original interpreter use only `VARIANT` and ignore the
   quirk fields.
-- Show which settings came from the header.
+- Optional: Show which settings came from the header.
 
 ## Parser
 
